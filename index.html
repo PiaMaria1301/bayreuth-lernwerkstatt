@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Bayreuth entdecken – HSU-Lernwerkstatt für die 2. Klasse</title>
+  <style>
+    :root{
+      --ink:#183153;
+      --muted:#5c6b7a;
+      --paper:#fffdf8;
+      --blue:#dff2ff;
+      --blue-strong:#2c7da0;
+      --green:#e4f7e8;
+      --green-strong:#2f7d4a;
+      --yellow:#fff1b8;
+      --orange:#ffedd8;
+      --violet:#eee7ff;
+      --red:#ffe3e3;
+      --line:#d7e1e8;
+      --shadow:0 10px 30px rgba(24,49,83,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{
+      margin:0;
+      font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #eaf8ff 0 18%, transparent 40%),
+        radial-gradient(circle at 100% 10%, #fff3ce 0 16%, transparent 38%),
+        #f7fbfd;
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    img,svg,video,canvas{max-width:100%;height:auto}
+    button,input,textarea{font:inherit}
+    button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    button,.btn,.answer,.map-node{min-height:44px}
+    input,textarea{font-size:16px}
+    a{color:#155e75}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+      outline:4px solid #ffcc4d;
+      outline-offset:3px;
+    }
+    .skip-link{
+      position:absolute;left:-999px;top:8px;
+      background:#fff;padding:10px 14px;border-radius:10px;z-index:1000
+    }
+    .skip-link:focus{left:8px}
+    .wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+    header{
+      padding:34px 0 18px;
+    }
+    .hero{
+      background:linear-gradient(135deg,#ffffff 0%,#f2fbff 60%,#fff8df 100%);
+      border:1px solid #dcecf3;
+      border-radius:30px;
+      padding:clamp(22px,4vw,42px);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;width:220px;height:220px;border-radius:50%;
+      right:-85px;bottom:-115px;background:var(--yellow);opacity:.75
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--blue);padding:7px 12px;border-radius:999px;
+      font-size:.92rem;font-weight:800;color:#20566e
+    }
+    h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.05;margin:16px 0 10px;letter-spacing:-.035em}
+    h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.15;margin:0}
+    h3{line-height:1.25}
+    .lead{font-size:clamp(1rem,2vw,1.22rem);max-width:760px;color:#41576a}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+    .btn{
+      border:0;border-radius:14px;padding:11px 16px;font-weight:800;
+      cursor:pointer;transition:.18s transform,.18s box-shadow;
+      background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(24,49,83,.10)
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(24,49,83,.14)}
+    .btn.primary{background:var(--ink);color:white}
+    .btn.soft{background:var(--blue)}
+    .btn.danger{background:var(--red);color:#7a2323}
+    .btn.small{padding:8px 11px;border-radius:11px;font-size:.9rem}
+    nav.lesson-nav{
+      position:sticky;top:0;z-index:30;
+      background:rgba(247,251,253,.93);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(215,225,232,.9)
+    }
+    .nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:9px 0}
+    .nav-grid a{
+      min-height:44px;display:flex;align-items:center;justify-content:center;
+      text-decoration:none;text-align:center;border-radius:13px;padding:8px 6px;
+      font-size:.9rem;font-weight:850;color:var(--ink)
+    }
+    .nav-grid a:hover{background:#fff}
+    .nav-num{
+      display:inline-grid;place-items:center;width:25px;height:25px;margin-right:5px;
+      border-radius:50%;background:var(--yellow)
+    }
+    main{padding:28px 0 70px}
+    section{scroll-margin-top:78px;margin:28px 0}
+    .section-card{
+      background:var(--paper);border:1px solid var(--line);
+      border-radius:var(--radius);padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)
+    }
+    .section-head{display:flex;gap:15px;align-items:flex-start;margin-bottom:18px;min-width:0}
+    .section-head > div:last-child{min-width:0}
+    .section-icon{
+      flex:0 0 48px;height:48px;border-radius:15px;display:grid;place-items:center;
+      font-size:1.5rem;background:var(--blue)
+    }
+    .section-head p{margin:.35rem 0 0;color:var(--muted)}
+    .goals{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px
+    }
+    .goal{border-radius:16px;padding:14px;background:#fff;border:1px solid var(--line)}
+    .goal strong{display:block;margin-bottom:4px}
+    .goal span{color:var(--muted);font-size:.94rem}
+    .fact-strip{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 22px
+    }
+    .fact{
+      background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center
+    }
+    .fact b{display:block;font-size:1.35rem}
+    .fact small{color:var(--muted)}
+    details{
+      background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden
+    }
+    summary{
+      list-style:none;cursor:pointer;padding:15px 16px;font-weight:850;
+      display:flex;align-items:center;justify-content:space-between;gap:12px
+    }
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";font-size:1.4rem;color:var(--blue-strong)}
+    details[open] summary:after{content:"–"}
+    .detail-body{padding:0 16px 16px;color:#324c60}
+    .detail-body p:first-child{margin-top:0}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .chip{
+      display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;
+      background:var(--green);font-size:.9rem;font-weight:750
+    }
+    .mapbox{
+      background:linear-gradient(135deg,#eef9ff,#fff7d6);
+      border:1px solid #cfe4ef;border-radius:20px;padding:18px;margin-top:14px
+    }
+    .map-path{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+    .map-node{
+      border:2px solid var(--ink);border-radius:18px;background:#fff;padding:12px 15px;
+      min-width:140px;text-align:center;font-weight:850;cursor:pointer
+    }
+    .map-arrow{font-size:1.5rem;font-weight:900}
+    .map-result{
+      margin:14px auto 0;max-width:720px;min-height:52px;padding:12px 14px;
+      background:#fff;border-radius:14px;border:1px dashed #9cb4c4
+    }
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+    .time{
+      border-radius:16px;background:var(--violet);padding:13px;border:1px solid #ded3ff
+    }
+    .time b{display:block;font-size:1.02rem}
+    .prompt-box{
+      margin-top:16px;border-left:5px solid var(--blue-strong);background:#f0faff;
+      padding:12px 14px;border-radius:0 14px 14px 0
+    }
+    .flash-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px}
+    .card-shell{
+      min-height:310px;perspective:1200px;cursor:pointer;position:relative
+    }
+    .flashcard{
+      position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s;
+    }
+    .flashcard.flipped{transform:rotateY(180deg)}
+    .face{
+      position:absolute;inset:0;backface-visibility:hidden;
+      border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+      text-align:center;border:2px solid #cfe0e9;box-shadow:0 10px 22px rgba(24,49,83,.08)
+    }
+    .front{background:linear-gradient(145deg,#fff,#eaf8ff)}
+    .back{background:linear-gradient(145deg,#fff,#eaf8e8);transform:rotateY(180deg)}
+    .face .label{text-transform:uppercase;font-size:.78rem;letter-spacing:.09em;font-weight:900;color:var(--muted)}
+    .face .big{font-size:clamp(1.25rem,3vw,1.9rem);font-weight:900;line-height:1.25;margin-top:12px}
+    .face .hint{font-size:.92rem;color:var(--muted);margin-top:12px}
+    .card-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+    .counter{text-align:center;margin-top:10px;color:var(--muted);font-size:.9rem}
+    .create-card{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px
+    }
+    .create-card label{display:block;font-weight:800;margin:10px 0 5px}
+    .create-card input,.create-card textarea{
+      width:100%;border:1.5px solid #bdccd5;border-radius:12px;padding:10px 11px;background:#fff
+    }
+    .create-card textarea{min-height:90px;resize:vertical}
+    .privacy-note{font-size:.82rem;color:var(--muted);margin:8px 0}
+    .custom-list{margin-top:13px;display:grid;gap:8px}
+    .custom-item{
+      border:1px solid var(--line);border-radius:13px;padding:10px;background:#fbfdff;
+      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center
+    }
+    .custom-item > div{min-width:0}
+    .custom-item b{display:block;font-size:.92rem}
+    .custom-item span{display:block;color:var(--muted);font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .quiz-meta{
+      display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;
+      margin:8px 0 15px
+    }
+    .meter{height:12px;background:#e8eef2;border-radius:999px;overflow:hidden;flex:1;min-width:180px}
+    .meter > div{height:100%;background:var(--green-strong);width:0%;transition:width .25s}
+    .quiz-card{
+      background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px
+    }
+    .quiz-card h3{font-size:clamp(1.15rem,2.6vw,1.55rem);margin-top:0}
+    .answers{display:grid;gap:9px}
+    .answer{
+      text-align:left;border:1.5px solid #bfcdd6;background:#fff;border-radius:13px;padding:11px 13px;
+      cursor:pointer;font-weight:750
+    }
+    .answer:hover:not(:disabled){background:#f5fbff}
+    .answer.correct{background:var(--green);border-color:#79b98c}
+    .answer.wrong{background:var(--red);border-color:#d99595}
+    .answer:disabled{cursor:default;color:var(--ink)}
+    .feedback{margin-top:13px;padding:12px 13px;border-radius:13px;background:#f3f7f9;min-height:48px}
+    .quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+    .result-panel{text-align:center;padding:24px}
+    .result-panel .medal{font-size:4rem}
+    .result-panel h3{font-size:1.8rem;margin:.3rem 0}
+    .resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .resource{
+      text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;
+      display:block;min-height:88px;transition:.15s transform,.15s box-shadow;overflow-wrap:anywhere
+    }
+    .resource:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,49,83,.10)}
+    .resource b{display:block;margin-bottom:4px}
+    .resource small{color:var(--muted)}
+    .teacher-note{font-size:.94rem}
+    .source-list{padding-left:1.2rem}
+    footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
+    .status-pill{
+      display:inline-flex;align-items:center;gap:7px;background:var(--green);
+      color:#245d38;padding:7px 10px;border-radius:999px;font-size:.85rem;font-weight:800
+    }
+    .toast{
+      position:fixed;right:18px;bottom:18px;z-index:90;
+      background:var(--ink);color:white;padding:11px 14px;border-radius:13px;
+      box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;
+      transition:.2s
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+    .modal{
+      position:fixed;inset:0;z-index:100;background:rgba(13,32,49,.56);
+      display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+      overscroll-behavior:contain
+    }
+    .modal[hidden]{display:none}
+    .modal-card{
+      width:min(720px,100%);max-height:min(92vh,calc(100dvh - 24px));overflow:auto;overscroll-behavior:contain;
+      background:#fff;border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 25px 70px rgba(0,0,0,.22)
+    }
+    .modal-icon{font-size:2rem}
+    .privacy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+    .privacy-item{background:#f5fafc;border-radius:14px;padding:12px;font-size:.93rem}
+    .modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+    .decline{background:#fff7e8;border:1px solid #ead4a1;padding:13px;border-radius:14px;margin-top:12px}
+    [hidden]{display:none !important}
+    @media (max-width:850px){
+      .goals,.fact-strip,.timeline{grid-template-columns:repeat(2,1fr)}
+      .flash-layout{grid-template-columns:1fr}
+      .resource-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .wrap{width:min(100% - 20px,1120px)}
+      header{padding:14px 0 10px}
+      .hero{border-radius:22px;padding:22px 18px}
+      .hero:after{width:150px;height:150px;right:-72px;bottom:-80px}
+      h1{font-size:clamp(2rem,11vw,2.8rem)}
+      h2{font-size:clamp(1.45rem,7vw,1.9rem)}
+      .lead{font-size:1rem}
+      .eyebrow{font-size:.8rem}
+      main{padding-top:16px}
+      section{margin:18px 0;scroll-margin-top:76px}
+      .section-card{padding:17px 14px;border-radius:18px}
+      .section-head{gap:10px;margin-bottom:14px}
+      .section-icon{flex-basis:42px;height:42px;border-radius:13px}
+
+      .lesson-nav{overflow:hidden}
+      .nav-grid{
+        display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px 0;overflow:visible
+      }
+      .nav-grid a{
+        min-width:0;font-size:.72rem;padding:7px 2px;white-space:normal;gap:2px;
+        background:rgba(255,255,255,.72)
+      }
+      .nav-num{width:24px;height:24px;flex:0 0 24px;margin-right:2px}
+
+      .goals,.fact-strip,.timeline,.privacy-grid{grid-template-columns:1fr}
+      .fact-strip{gap:8px}
+      details{border-radius:14px}
+      summary{padding:14px 13px;min-height:50px}
+      .detail-body{padding:0 13px 14px}
+      .prompt-box{padding:11px 12px}
+
+      .mapbox{padding:14px}
+      .map-path{display:grid;grid-template-columns:1fr;gap:7px}
+      .map-node{width:100%;min-width:0;padding:10px 12px}
+      .map-arrow{transform:rotate(90deg);line-height:1;text-align:center}
+      .map-result{margin-top:10px}
+
+      .hero-actions,.modal-actions,.quiz-actions,.card-controls{display:grid;grid-template-columns:1fr;gap:8px}
+      .hero-actions .btn,.modal-actions .btn,.quiz-actions .btn,.card-controls .btn{width:100%}
+      .status-pill{justify-content:center;text-align:center;min-height:44px}
+
+      .flash-layout{gap:14px}
+      .card-shell{min-height:300px}
+      .face{padding:18px 14px;border-radius:18px}
+      .face .big{font-size:clamp(1.2rem,6vw,1.65rem)}
+      .create-card{padding:15px;border-radius:16px}
+      .custom-item{grid-template-columns:minmax(0,1fr) auto}
+      .custom-item .btn{min-width:72px}
+
+      .quiz-meta{align-items:stretch;display:grid;grid-template-columns:1fr auto;gap:8px}
+      .quiz-meta .meter{grid-column:1/-1;grid-row:2;min-width:0;width:100%}
+      .quiz-card{padding:16px 13px;border-radius:16px}
+      .answer{padding:12px;min-height:50px}
+      .feedback{padding:11px 12px}
+
+      .resource{padding:14px;min-height:0}
+      .modal-card{border-radius:20px;padding:20px 16px}
+      .modal-icon{font-size:1.7rem}
+      .toast{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));text-align:center}
+    }
+    @media (max-width:360px){
+      .wrap{width:calc(100% - 14px)}
+      .section-card{padding:15px 11px}
+      .hero{padding:20px 14px}
+      .nav-grid a{font-size:.66rem;padding:6px 1px}
+      .nav-num{width:22px;height:22px;flex:0 0 22px;margin-right:1px}
+      .section-icon{display:none}
+      .card-shell{min-height:320px}
+      .custom-item{grid-template-columns:1fr}
+      .custom-item .btn{width:100%}
+      .quiz-meta{grid-template-columns:1fr}
+      .quiz-meta .meter{grid-column:1;grid-row:auto}
+    }
+    @media print{
+      body{background:#fff}
+      nav,.hero-actions,.card-controls,.create-card,.quiz-actions,.modal,.toast{display:none !important}
+      .hero,.section-card{box-shadow:none;border:1px solid #bbb}
+      details{break-inside:avoid}
+      details > .detail-body{display:block !important}
+      .flash-layout{display:block}
+      .card-shell{min-height:auto}
+      .flashcard{position:static;transform:none !important}
+      .face{position:static;min-height:150px;margin:8px 0;backface-visibility:visible}
+      .back{transform:none}
+      a{text-decoration:none;color:#000}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto !important;transition:none !important}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-card">
+    <div class="modal-icon" aria-hidden="true">🛡️</div>
+    <h2 id="privacyTitle">Bevor du Bayreuth entdeckst</h2>
+    <p>Dieses Lernblatt ist für freiwilliges, anonymes Lernen gedacht und läuft direkt in deinem Browser. Du brauchst keinen Namen und kein Konto.</p>
+
+    <div class="privacy-grid">
+      <div class="privacy-item"><b>🔒 Keine Übertragung</b><br>Die Lernseite sendet selbst keine Daten an einen Server.</div>
+      <div class="privacy-item"><b>🍪 Kein Tracking</b><br>Keine Cookies, keine Analyse- oder Werbedienste.</div>
+      <div class="privacy-item"><b>🗂️ Nur lokale Lernkarten</b><br>Eigene Karteikarten werden ausschließlich im Browser dieses Geräts gespeichert.</div>
+      <div class="privacy-item"><b>👤 Keine Kontaktdaten</b><br>Es gibt keine Felder für Name, E-Mail oder Adresse. E-Mail-Adressen und Telefonnummern werden in Lernkarten technisch abgeblockt.</div>
+      <div class="privacy-item"><b>🌐 Externe Links</b><br>Erst wenn du unten einen weiterführenden Link anklickst, verlässt du die lokale Seite. Dann gelten die Regeln der Zielseite.</div>
+      <div class="privacy-item"><b>🧹 Löschbar</b><br>Selbst angelegte Lernkarten können einzeln oder vollständig gelöscht werden.</div>
+    </div>
+
+    <p><b>Wichtig:</b> Eigene Lernkarten sind nur für Sachinhalte gedacht. Bitte keine Namen, Adressen, Telefonnummern oder andere persönliche Angaben hineinschreiben.</p>
+
+    <div class="modal-actions">
+      <button class="btn primary" id="acceptPrivacy">Verstanden – Lernwerkstatt starten</button>
+      <button class="btn" id="declinePrivacy">Ich möchte nicht starten</button>
+    </div>
+    <div class="decline" id="declineBox" hidden>
+      Das ist völlig in Ordnung. Die Nutzung ist freiwillig. Du kannst dieses Browserfenster oder den Tab einfach schließen.
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow">🏫 HSU · 2. Klasse · Bayern</span>
+      <h1>Bayreuth entdecken</h1>
+      <p class="lead">Eine kleine Lernreise durch Oberfranken: orientieren, besondere Orte entdecken, Geschichte verstehen, mit Karteikarten üben und dein Wissen im Quiz testen.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#entdecken">Los geht's</a>
+        <button class="btn soft" onclick="window.print()">🖨️ Lernblatt drucken</button>
+        <span class="status-pill">✓ Lernteil funktioniert offline</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="lesson-nav" aria-label="Lernreise">
+  <div class="wrap nav-grid">
+    <a href="#entdecken"><span class="nav-num">1</span>Entdecken</a>
+    <a href="#karten"><span class="nav-num">2</span>Merken</a>
+    <a href="#quiz"><span class="nav-num">3</span>Prüfen</a>
+    <a href="#weiter"><span class="nav-num">4</span>Forschen</a>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <section aria-labelledby="lernzieleTitle">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon" aria-hidden="true">🎯</div>
+        <div>
+          <h2 id="lernzieleTitle">Das kannst du heute lernen</h2>
+          <p>Die Aufgaben verbinden Stadtwissen mit Orientierung, Raumwahrnehmung und achtsamem Verhalten.</p>
+        </div>
+      </div>
+      <div class="goals">
+        <div class="goal"><strong>🧭 Ich kann Bayreuth einordnen.</strong><span>Bayern → Oberfranken → Bayreuth.</span></div>
+        <div class="goal"><strong>🏛️ Ich erkenne wichtige Orte.</strong><span>Zum Beispiel Opernhaus, Eremitage und Festspielhaus.</span></div>
+        <div class="goal"><strong>🌳 Ich denke über Stadträume nach.</strong><span>Wie Menschen Räume nutzen, schützen und sich darin bewegen.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="entdecken" aria-labelledby="entdeckenTitle">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon" aria-hidden="true">🔎</div>
+        <div>
+          <h2 id="entdeckenTitle">1. Entdecken: Bayreuth in kleinen Portionen</h2>
+          <p>Klappe immer nur den Teil auf, den du gerade brauchst. So bleibt es übersichtlich.</p>
+        </div>
+      </div>
+
+      <div class="fact-strip" aria-label="Vier schnelle Fakten">
+        <div class="fact"><b>Oberfranken</b><small>Regierungsbezirk</small></div>
+        <div class="fact"><b>≈ 73.000</b><small>Einwohnerinnen und Einwohner</small></div>
+        <div class="fact"><b>Roter Main</b><small>Fluss in der Stadt</small></div>
+        <div class="fact"><b>2012</b><small>Opernhaus wird UNESCO-Welterbe</small></div>
+      </div>
+
+      <details open>
+        <summary>🧭 Wo liegt Bayreuth?</summary>
+        <div class="detail-body">
+          <p>Bayreuth liegt <b>im Norden von Bayern</b> und gehört zum Regierungsbezirk <b>Oberfranken</b>. Es ist eine Stadt mit rund 73.000 Menschen.</p>
+          <div class="chips">
+            <span class="chip">🇩🇪 Deutschland</span>
+            <span class="chip">💠 Bayern</span>
+            <span class="chip">🟦 Oberfranken</span>
+            <span class="chip">📍 Bayreuth</span>
+          </div>
+          <div class="mapbox">
+            <b>Tippe dich von groß nach klein:</b>
+            <div class="map-path" style="margin-top:12px">
+              <button class="map-node" data-place="de">Deutschland</button>
+              <span class="map-arrow">→</span>
+              <button class="map-node" data-place="by">Bayern</button>
+              <span class="map-arrow">→</span>
+              <button class="map-node" data-place="ofr">Oberfranken</button>
+              <span class="map-arrow">→</span>
+              <button class="map-node" data-place="bt">Bayreuth</button>
+            </div>
+            <div id="mapResult" class="map-result" aria-live="polite">💡 Starte mit „Deutschland“.</div>
+          </div>
+          <div class="prompt-box"><b>Denkfrage:</b> Was ist größer: Bayreuth oder Oberfranken? Warum?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>🏙️ Was macht Bayreuth zu einer Stadt?</summary>
+        <div class="detail-body">
+          <p>In einer Stadt liegen viele Dinge nah beieinander: Wohnhäuser, Geschäfte, Schulen, Straßen, Buslinien, Parks, Arbeitsplätze und Kulturorte. Menschen nutzen denselben Raum auf unterschiedliche Weise.</p>
+          <p>Durch Bayreuth fließt der <b>Rote Main</b>. In der Wilhelminenaue bekam der Fluss wieder naturnähere Ufer und mehr Platz. So treffen Stadt und Natur direkt aufeinander.</p>
+          <div class="prompt-box"><b>Beobachtungsauftrag:</b> Welche drei Dinge würdest du auf einem Stadtplan von Bayreuth unbedingt einzeichnen?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>🏛️ Welche Orte sind besonders?</summary>
+        <div class="detail-body">
+          <p><b>Markgräfliches Opernhaus:</b> Ein sehr prächtiges Theater aus dem 18. Jahrhundert. Seit 2012 gehört es zum UNESCO-Welterbe.</p>
+          <p><b>Eremitage:</b> Ein großer historischer Park mit Schlössern, Grotten und Wasserspielen. Markgräfin Wilhelmine ließ die Anlage stark erweitern.</p>
+          <p><b>Festspielhaus:</b> Richard Wagner ließ es für seine Opern bauen. 1876 fanden dort die ersten Bayreuther Festspiele statt.</p>
+          <p><b>Neues Schloss und Hofgarten:</b> Schloss und Garten erinnern ebenfalls an die Zeit der Markgräfin Wilhelmine.</p>
+          <div class="prompt-box"><b>Vergleiche:</b> Wozu dient ein Park anders als ein Theater? Was haben beide trotzdem gemeinsam?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>⏳ Wie hat sich Bayreuth verändert?</summary>
+        <div class="detail-body">
+          <p>Eine Stadt sieht nicht immer gleich aus. Menschen bauen neue Häuser, legen Parks an, verändern Straßen und bewahren wichtige alte Gebäude.</p>
+          <div class="timeline" aria-label="Kurze Zeitleiste">
+            <div class="time"><b>1194</b>Der Ort „Baierrute“ wird erstmals schriftlich erwähnt.</div>
+            <div class="time"><b>1700er Jahre</b>Wilhelmine prägt Bayreuth mit Kunst, Parks und besonderen Gebäuden.</div>
+            <div class="time"><b>1876</b>Die ersten Bayreuther Festspiele finden statt.</div>
+            <div class="time"><b>1975</b>Die Universität Bayreuth beginnt mit dem Lehrbetrieb.</div>
+          </div>
+          <div class="prompt-box"><b>Spurensuche:</b> Woran kannst du in einer Stadt erkennen, dass ein Gebäude alt oder neu ist?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>🌱 Wie können wir Stadträume schützen?</summary>
+        <div class="detail-body">
+          <p>Ein Park, ein Platz oder ein Flussufer gehört vielen Menschen. Deshalb hilft es, Müll mitzunehmen, Pflanzen zu schützen, Wege und Einrichtungen pfleglich zu behandeln und auf andere Rücksicht zu nehmen.</p>
+          <p>Auch sichere Mobilität gehört dazu: zu Fuß, mit dem Rad oder Bus bewegen wir uns aufmerksam und beachten Verkehrsregeln.</p>
+          <div class="prompt-box"><b>Mini-Auftrag:</b> Formuliere eine Regel, die für einen schönen und sicheren Stadtpark wichtig ist.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="karten" aria-labelledby="kartenTitle">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon" aria-hidden="true">🧠</div>
+        <div>
+          <h2 id="kartenTitle">2. Merken: Karteikarten</h2>
+          <p>Erst überlegen, dann umdrehen. Eigene Lernkarten bleiben nur auf diesem Gerät.</p>
+        </div>
+      </div>
+
+      <div class="flash-layout">
+        <div>
+          <div class="card-shell" id="cardShell" tabindex="0" role="button" aria-label="Karteikarte umdrehen">
+            <div class="flashcard" id="flashcard">
+              <div class="face front">
+                <span class="label">Frage</span>
+                <div class="big" id="cardQuestion"></div>
+                <div class="hint">Tippe auf die Karte oder drücke Enter.</div>
+              </div>
+              <div class="face back">
+                <span class="label">Antwort</span>
+                <div class="big" id="cardAnswer"></div>
+                <div class="hint">Nochmal tippen = zurück zur Frage.</div>
+              </div>
+            </div>
+          </div>
+          <div class="counter" id="cardCounter"></div>
+          <div class="card-controls">
+            <button class="btn small" id="prevCard">← Zurück</button>
+            <button class="btn small soft" id="flipCard">↻ Umdrehen</button>
+            <button class="btn small" id="nextCard">Weiter →</button>
+            <button class="btn small" id="shuffleCards">🔀 Mischen</button>
+          </div>
+        </div>
+
+        <aside class="create-card" aria-labelledby="eigeneKartenTitle">
+          <h3 id="eigeneKartenTitle">✍️ Eigene Lernkarte</h3>
+          <p class="privacy-note">Maximal 20 Karten. Nur Sachinhalte – keine persönlichen Daten.</p>
+          <label for="ownQuestion">Frage</label>
+          <input id="ownQuestion" maxlength="120" placeholder="z. B. Welcher Fluss fließt durch Bayreuth?">
+          <label for="ownAnswer">Antwort</label>
+          <textarea id="ownAnswer" maxlength="220" placeholder="z. B. Der Rote Main."></textarea>
+          <button class="btn primary" id="saveCard">Lernkarte lokal speichern</button>
+          <p class="privacy-note" id="saveInfo" aria-live="polite"></p>
+          <div class="custom-list" id="customList"></div>
+          <button class="btn danger small" id="clearCustom">Alle eigenen Karten löschen</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" aria-labelledby="quizTitle">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon" aria-hidden="true">🏁</div>
+        <div>
+          <h2 id="quizTitle">3. Prüfen: Das Bayreuth-Quiz</h2>
+          <p>Einige Entdeckerfragen enthalten absichtlich neues Wissen. Nach jeder Antwort bekommst du eine kurze Erklärung.</p>
+        </div>
+      </div>
+
+      <div class="quiz-meta">
+        <b id="quizCount">Frage 1 von 10</b>
+        <div class="meter" aria-label="Quiz-Fortschritt"><div id="quizProgress"></div></div>
+        <span id="scoreLabel">0 Punkte</span>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <h3 id="quizQuestion"></h3>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite">Wähle eine Antwort.</div>
+        <div class="quiz-actions">
+          <button class="btn primary" id="nextQuestion" disabled>Nächste Frage</button>
+          <button class="btn" id="restartQuiz">Quiz neu starten</button>
+        </div>
+      </div>
+
+      <div class="result-panel" id="resultPanel" hidden>
+        <div class="medal" aria-hidden="true">🏅</div>
+        <h3>Bayreuth-Mission geschafft!</h3>
+        <p id="resultText"></p>
+        <button class="btn primary" id="resultRestart">Noch einmal spielen</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="weiter" aria-labelledby="weiterTitle">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon" aria-hidden="true">🚀</div>
+        <div>
+          <h2 id="weiterTitle">4. Forschen: Hier geht es weiter</h2>
+          <p>Diese Links brauchen Internet und öffnen eine andere Website. Sie werden erst beim Anklicken aufgerufen.</p>
+        </div>
+      </div>
+
+      <div class="resource-grid">
+        <a class="resource" target="_blank" rel="noopener noreferrer" href="https://www.bayreuth-tourismus.de/entdecken/noch-mehr-bayreuth/bayreuth-fuer-kinder/">
+          <b>👧 Bayreuth für Kinder</b>
+          <small>Offizielle Kinderseite mit Ideen, Führungen und einem Erklärfilm zu Markgräfin Wilhelmine.</small>
+        </a>
+        <a class="resource" target="_blank" rel="noopener noreferrer" href="https://familien-in-bayreuth.de/freizeit-kultur/stadtfuehrungen-plaene/">
+          <b>🗺️ Kinderstadtplan & Stadtführer</b>
+          <small>Materialien des Familienbündnisses Bayreuth zum Erkunden der Stadt.</small>
+        </a>
+        <a class="resource" target="_blank" rel="noopener noreferrer" href="https://www.unesco.de/staette/markgraefliches-opernhaus-bayreuth/">
+          <b>🏛️ UNESCO: Markgräfliches Opernhaus</b>
+          <small>Hintergrundwissen zum Welterbe.</small>
+        </a>
+        <a class="resource" target="_blank" rel="noopener noreferrer" href="https://www.bayreuth-tourismus.de/sehenswertes/videos/">
+          <b>🎬 Bayreuth in Bild &amp; Ton</b>
+          <small>Offizielle Sammlung mit Filmen über Bayreuth, Sehenswürdigkeiten und Persönlichkeiten.</small>
+        </a>
+        <a class="resource" target="_blank" rel="noopener noreferrer" href="https://de.wikipedia.org/wiki/Bayreuth">
+          <b>📚 Wikipedia: Bayreuth</b>
+          <small>Für Erwachsene oder gemeinsames Nachschlagen – deutlich ausführlicher als dieses Lernblatt.</small>
+        </a>
+        <a class="resource" target="_blank" rel="noopener noreferrer" href="https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/1/hsu">
+          <b>🎓 LehrplanPLUS HSU 1/2</b>
+          <small>Die offizielle Lehrplan-Grundlage für Lehrkräfte.</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="lehrkraftTitle">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-icon" aria-hidden="true">👩‍🏫</div>
+        <div>
+          <h2 id="lehrkraftTitle">Hinweise für Lehrkräfte / Eltern</h2>
+          <p>Didaktische Idee, Datenschutz und Quellen kompakt dokumentiert.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>🎓 Didaktische Einordnung</summary>
+        <div class="detail-body teacher-note">
+          <p>Die Lernwerkstatt ist kompetenzorientiert aufgebaut: <b>Orientieren → Entdecken → Wiederholen → Abrufen → Weiterforschen</b>. Kurze Inhaltsblöcke und Aufklapp-Elemente reduzieren Textlast; Karteikarten fördern aktives Abrufen; unmittelbares Quiz-Feedback verbindet Überprüfung und weiteres Lernen.</p>
+          <p>Der Schwerpunkt passt besonders zu HSU 1/2, Lernbereich 5: <b>Räume wahrnehmen und sich orientieren</b>, <b>Räume nutzen und schützen</b> sowie <b>Mobilität im Raum</b>. Der lokale Stadtbezug dient als konkreter Lerngegenstand; historische Elemente ergänzen den Perspektivwechsel „früher – heute“.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>🛡️ Datenschutz & lokale Speicherung</summary>
+        <div class="detail-body teacher-note">
+          <p>Die Datei enthält keine Analyse-, Werbe-, Cookie- oder Tracking-Funktionen. Es findet durch die Lernseite selbst keine Netzwerkkommunikation statt. Die einzige persistente Speicherung ist <code>localStorage</code> für selbst erstellte Karteikarten.</p>
+          <p>Die Anwendung enthält keine Felder für Name, E-Mail, Klasse oder Kontaktdaten. Bei eigenen Lernkarten blockiert eine einfache Prüfung E-Mail-Adressen, typische Telefonnummern und fünfstellige Postleitzahlen. Eine automatische Erkennung sämtlicher personenbezogener Angaben ist technisch nicht zuverlässig möglich; deshalb sollen in Freitext-Lernkarten ausschließlich Sachinhalte eingetragen werden.</p>
+          <p>Externe Links sind klar gekennzeichnet, werden nicht eingebettet und erst nach aktivem Anklicken geöffnet. Dabei gelten Datenschutzregeln der jeweiligen Zielseite.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>📌 Fachliche Quellen</summary>
+        <div class="detail-body teacher-note">
+          <ul class="source-list">
+            <li>LehrplanPLUS Bayern, Heimat- und Sachunterricht 1/2, insbesondere Lernbereich 5.</li>
+            <li>Stadt Bayreuth: Stadtgeschichte und Zahlen/Fakten.</li>
+            <li>Deutsche UNESCO-Kommission: Markgräfliches Opernhaus Bayreuth.</li>
+            <li>Bayerische Schlösserverwaltung: Eremitage und Neues Schloss.</li>
+            <li>Bayreuth Marketing & Tourismus: Bayreuth für Kinder und Sehenswürdigkeiten.</li>
+          </ul>
+          <p>Stand der inhaltlichen Prüfung: August 2026. Für Unterrichtseinsatz sollten dynamische Angaben wie Einwohnerzahlen bei Bedarf gelegentlich aktualisiert werden.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Bayreuth entdecken</b> · lokale HSU-Lernwerkstatt · keine Anmeldung · keine personenbezogene Profilbildung
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------- Privacy start dialog ----------
+  const privacyModal = document.getElementById("privacyModal");
+  const declineBox = document.getElementById("declineBox");
+  document.body.style.overflow = "hidden";
+  document.getElementById("acceptPrivacy").addEventListener("click", () => {
+    privacyModal.hidden = true;
+    document.body.style.overflow = "";
+    document.querySelector('a[href="#entdecken"]').focus();
+  });
+  document.getElementById("declinePrivacy").addEventListener("click", () => {
+    declineBox.hidden = false;
+  });
+
+  // ---------- Toast ----------
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  // ---------- Orientation interaction ----------
+  const placeText = {
+    de: "Deutschland ist das Land. Darin liegt das Bundesland Bayern.",
+    by: "Bayern ist ein Bundesland in Deutschland. Bayreuth liegt im Norden Bayerns.",
+    ofr: "Oberfranken ist ein Regierungsbezirk im Norden Bayerns.",
+    bt: "Bayreuth ist eine Stadt in Oberfranken. Vom großen Raum geht es immer genauer zum Ort."
+  };
+  const mapResult = document.getElementById("mapResult");
+  document.querySelectorAll(".map-node").forEach(btn => {
+    btn.addEventListener("click", () => {
+      mapResult.textContent = "📍 " + placeText[btn.dataset.place];
+    });
+  });
+
+  // ---------- Flashcards ----------
+  const builtInCards = [
+    {q:"In welchem Bundesland liegt Bayreuth?", a:"In Bayern."},
+    {q:"Zu welchem Regierungsbezirk gehört Bayreuth?", a:"Zu Oberfranken."},
+    {q:"Wie viele Menschen leben ungefähr in Bayreuth?", a:"Rund 73.000."},
+    {q:"Welcher Fluss fließt durch Bayreuth?", a:"Der Rote Main."},
+    {q:"Welches Gebäude ist UNESCO-Welterbe?", a:"Das Markgräfliche Opernhaus."},
+    {q:"Wer prägte Bayreuth im 18. Jahrhundert besonders?", a:"Markgräfin Wilhelmine – unter anderem mit Kunst, Parks und besonderen Gebäuden."},
+    {q:"Was ist die Eremitage?", a:"Eine historische Park- und Schlossanlage mit Grotten und Wasserspielen."},
+    {q:"Wofür ist das Festspielhaus bekannt?", a:"Für die Bayreuther Festspiele und die Opern Richard Wagners."},
+    {q:"Was bedeutet „einen Raum schützen“?", a:"Zum Beispiel keinen Müll liegen lassen, Pflanzen und Einrichtungen schonen und Rücksicht nehmen."},
+    {q:"Wie ordnest du Bayreuth ein?", a:"Deutschland → Bayern → Oberfranken → Bayreuth."}
+  ];
+
+  const STORAGE_KEY = "bayreuthOwnFlashcardsV1";
+  let ownCards = loadOwnCards();
+  let deck = [];
+  let cardIndex = 0;
+  let flipped = false;
+
+  const flashcard = document.getElementById("flashcard");
+  const cardQuestion = document.getElementById("cardQuestion");
+  const cardAnswer = document.getElementById("cardAnswer");
+  const cardCounter = document.getElementById("cardCounter");
+  const cardShell = document.getElementById("cardShell");
+
+  function loadOwnCards(){
+    try{
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed.slice(0,20) : [];
+    }catch(e){ return []; }
+  }
+  function saveOwnCards(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ownCards));
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+  function rebuildDeck(){
+    deck = [
+      ...builtInCards.map(c => ({...c, own:false})),
+      ...ownCards.map((c,i) => ({...c, own:true, ownIndex:i}))
+    ];
+    if(cardIndex >= deck.length) cardIndex = Math.max(0, deck.length - 1);
+    renderCard();
+    renderCustomList();
+  }
+  function renderCard(){
+    const card = deck[cardIndex];
+    if(!card){
+      cardQuestion.textContent = "Noch keine Karte vorhanden.";
+      cardAnswer.textContent = "";
+      cardCounter.textContent = "";
+      return;
+    }
+    flipped = false;
+    flashcard.classList.remove("flipped");
+    cardQuestion.textContent = card.q;
+    cardAnswer.textContent = card.a;
+    cardCounter.textContent = `Karte ${cardIndex+1} von ${deck.length}` + (card.own ? " · eigene Karte" : " · vorbereitete Karte");
+  }
+  function toggleFlip(){
+    flipped = !flipped;
+    flashcard.classList.toggle("flipped", flipped);
+  }
+  function nextCard(){
+    cardIndex = (cardIndex + 1) % deck.length;
+    renderCard();
+  }
+  function prevCard(){
+    cardIndex = (cardIndex - 1 + deck.length) % deck.length;
+    renderCard();
+  }
+  function shuffle(){
+    for(let i=deck.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
+    cardIndex=0;
+    renderCard();
+    showToast("Karten wurden gemischt.");
+  }
+
+  cardShell.addEventListener("click", toggleFlip);
+  cardShell.addEventListener("keydown", e => {
+    if(e.key==="Enter" || e.key===" "){e.preventDefault();toggleFlip();}
+    if(e.key==="ArrowRight") nextCard();
+    if(e.key==="ArrowLeft") prevCard();
+  });
+  document.getElementById("flipCard").addEventListener("click", toggleFlip);
+  document.getElementById("nextCard").addEventListener("click", nextCard);
+  document.getElementById("prevCard").addEventListener("click", prevCard);
+  document.getElementById("shuffleCards").addEventListener("click", shuffle);
+
+  // Basic PII guard for free-text learning cards.
+  function looksLikePersonalData(text){
+    const email = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+    const phone = /(?:\+?\d[\d\s()\/-]{7,}\d)/;
+    const postal = /\b\d{5}\b/;
+    return email.test(text) || phone.test(text) || postal.test(text);
+  }
+
+  const ownQuestion = document.getElementById("ownQuestion");
+  const ownAnswer = document.getElementById("ownAnswer");
+  const saveInfo = document.getElementById("saveInfo");
+
+  document.getElementById("saveCard").addEventListener("click", () => {
+    const q = ownQuestion.value.trim();
+    const a = ownAnswer.value.trim();
+    saveInfo.textContent = "";
+    if(!q || !a){
+      saveInfo.textContent = "Bitte Frage und Antwort ausfüllen.";
+      return;
+    }
+    if(ownCards.length >= 20){
+      saveInfo.textContent = "Es sind maximal 20 eigene Lernkarten möglich.";
+      return;
+    }
+    if(looksLikePersonalData(q + " " + a)){
+      saveInfo.textContent = "Bitte keine E-Mail-Adresse, Telefonnummer oder Postleitzahl eintragen. Nutze nur Sachinhalte.";
+      return;
+    }
+    ownCards.push({q,a});
+    const stored = saveOwnCards();
+    ownQuestion.value="";
+    ownAnswer.value="";
+    saveInfo.textContent = stored
+      ? "✓ Lokal auf diesem Gerät gespeichert."
+      : "⚠ Die Karte funktioniert in dieser Sitzung, konnte aber vom Browser nicht dauerhaft gespeichert werden.";
+    rebuildDeck();
+    showToast("Eigene Lernkarte gespeichert.");
+  });
+
+  function renderCustomList(){
+    const list = document.getElementById("customList");
+    list.innerHTML = "";
+    if(!ownCards.length){
+      const p=document.createElement("p");
+      p.className="privacy-note";
+      p.textContent="Noch keine eigenen Karten gespeichert.";
+      list.appendChild(p);
+      return;
+    }
+    ownCards.forEach((card,index) => {
+      const item=document.createElement("div");
+      item.className="custom-item";
+      const text=document.createElement("div");
+      const b=document.createElement("b");
+      const span=document.createElement("span");
+      b.textContent=card.q;
+      span.textContent=card.a;
+      text.append(b,span);
+      const del=document.createElement("button");
+      del.className="btn danger small";
+      del.textContent="Löschen";
+      del.setAttribute("aria-label", `Eigene Lernkarte ${index+1} löschen`);
+      del.addEventListener("click", () => {
+        ownCards.splice(index,1);
+        saveOwnCards();
+        rebuildDeck();
+        showToast("Lernkarte gelöscht.");
+      });
+      item.append(text,del);
+      list.appendChild(item);
+    });
+  }
+
+  document.getElementById("clearCustom").addEventListener("click", () => {
+    if(!ownCards.length) return;
+    if(confirm("Alle selbst erstellten Lernkarten auf diesem Gerät löschen?")){
+      ownCards=[];
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      rebuildDeck();
+      showToast("Alle eigenen Karten wurden gelöscht.");
+    }
+  });
+
+  rebuildDeck();
+
+  // ---------- Quiz ----------
+  const quizData = [
+    {
+      q:"Wo liegt Bayreuth?",
+      answers:["In Oberfranken in Bayern","In Schwaben in Baden-Württemberg","In Tirol in Österreich"],
+      correct:0,
+      why:"Richtig ist: Bayreuth liegt in Oberfranken, im Norden des Bundeslandes Bayern."
+    },
+    {
+      q:"Welcher Fluss gehört zu Bayreuth?",
+      answers:["Roter Main","Donau","Isar"],
+      correct:0,
+      why:"Der Rote Main fließt durch Bayreuth. In der Wilhelminenaue bekam er wieder naturnähere Ufer."
+    },
+    {
+      q:"Welcher Ort in Bayreuth gehört zum UNESCO-Welterbe?",
+      answers:["Markgräfliches Opernhaus","Hauptbahnhof","Universitätsbibliothek"],
+      correct:0,
+      why:"Das Markgräfliche Opernhaus wurde 2012 in die UNESCO-Welterbeliste aufgenommen."
+    },
+    {
+      q:"Was passt am besten zur Eremitage?",
+      answers:["Historischer Park mit Schlössern und Wasserspielen","Großer Flughafen","Fußballstadion"],
+      correct:0,
+      why:"Die Eremitage ist eine historische Park- und Schlossanlage. Besonders bekannt sind ihre Grotten und Wasserspiele."
+    },
+    {
+      q:"Warum ist Markgräfin Wilhelmine für Bayreuth wichtig?",
+      answers:["Sie prägte im 18. Jahrhundert Kunst, Bauten und Gärten","Sie erfand den Stadtbus","Sie gründete 2005 die Universität"],
+      correct:0,
+      why:"Wilhelmine prägte Bayreuth im 18. Jahrhundert besonders stark. Viele berühmte Orte erinnern an diese Zeit."
+    },
+    {
+      q:"Wie schützt du einen gemeinsam genutzten Stadtpark?",
+      answers:["Müll mitnehmen und Pflanzen schonen","Abkürzungen durch Blumenbeete trampeln","Abfall neben die Bank legen"],
+      correct:0,
+      why:"Gemeinsame Räume bleiben schön, wenn wir sie pfleglich behandeln und Rücksicht auf Natur und andere Menschen nehmen."
+    },
+    {
+      q:"Welche Reihenfolge geht vom großen Raum zum genauen Ort?",
+      answers:["Deutschland → Bayern → Oberfranken → Bayreuth","Bayreuth → Europa → Oberfranken → Bayern","Bayern → Bayreuth → Deutschland → Oberfranken"],
+      correct:0,
+      why:"Mit Karten können wir Räume schrittweise einordnen: Land → Bundesland → Regierungsbezirk → Stadt."
+    },
+    {
+      q:"Entdeckerfrage: Welche besondere Aussage über Bayreuth stimmt?",
+      answers:["Bayreuth ist die größte Stadt Oberfrankens","Bayreuth ist die Hauptstadt von Bayern","Bayreuth liegt direkt an der Nordsee"],
+      correct:0,
+      why:"Neues Wissen: Mit knapp 73.000 Menschen ist Bayreuth die größte Stadt Oberfrankens."
+    },
+    {
+      q:"Entdeckerfrage: Wann begann die Universität Bayreuth mit dem Lehrbetrieb?",
+      answers:["1975","1876","1748"],
+      correct:0,
+      why:"Neues Wissen: 1975 begann die Universität Bayreuth mit dem Lehrbetrieb."
+    },
+    {
+      q:"Was zeigt am besten, dass eine Stadt sich verändert und trotzdem Geschichte bewahren kann?",
+      answers:["Alte Gebäude schützen und neue Stadtteile planen","Alle alten Gebäude abreißen","Nichts darf sich jemals verändern"],
+      correct:0,
+      why:"Städte verändern sich. Gleichzeitig können wichtige historische Gebäude und Orte bewusst geschützt werden."
+    }
+  ];
+
+  let quizOrder=[], quizIndex=0, score=0, answered=false;
+  const quizQuestion=document.getElementById("quizQuestion");
+  const answersEl=document.getElementById("answers");
+  const feedback=document.getElementById("feedback");
+  const nextQuestionBtn=document.getElementById("nextQuestion");
+  const quizCount=document.getElementById("quizCount");
+  const quizProgress=document.getElementById("quizProgress");
+  const scoreLabel=document.getElementById("scoreLabel");
+  const quizCard=document.getElementById("quizCard");
+  const resultPanel=document.getElementById("resultPanel");
+  const resultText=document.getElementById("resultText");
+
+  function startQuiz(){
+    quizOrder=[...quizData.keys()];
+    // Gentle shuffle so repeated attempts are less predictable.
+    for(let i=quizOrder.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [quizOrder[i],quizOrder[j]]=[quizOrder[j],quizOrder[i]];
+    }
+    quizIndex=0;score=0;answered=false;
+    quizCard.hidden=false;
+    resultPanel.hidden=true;
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    answered=false;
+    nextQuestionBtn.disabled=true;
+    feedback.textContent="Wähle eine Antwort.";
+    const item=quizData[quizOrder[quizIndex]];
+    quizQuestion.textContent=item.q;
+    answersEl.innerHTML="";
+    const choices=item.answers.map((txt,idx)=>({txt,originalIndex:idx}));
+    for(let i=choices.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [choices[i],choices[j]]=[choices[j],choices[i]];
+    }
+    choices.forEach(choice => {
+      const btn=document.createElement("button");
+      btn.className="answer";
+      btn.textContent=choice.txt;
+      btn.dataset.originalIndex=String(choice.originalIndex);
+      btn.addEventListener("click",()=>answerQuestion(btn,choice.originalIndex,item));
+      answersEl.appendChild(btn);
+    });
+    quizCount.textContent=`Frage ${quizIndex+1} von ${quizData.length}`;
+    quizProgress.style.width=`${(quizIndex/quizData.length)*100}%`;
+    scoreLabel.textContent=`${score} ${score===1?"Punkt":"Punkte"}`;
+  }
+
+  function answerQuestion(clicked,idx,item){
+    if(answered) return;
+    answered=true;
+    const buttons=[...answersEl.querySelectorAll(".answer")];
+    buttons.forEach(b=>b.disabled=true);
+    const correctButton=buttons.find(b => Number(b.dataset.originalIndex)===item.correct);
+    if(correctButton) correctButton.classList.add("correct");
+    if(idx===item.correct){
+      score++;
+      clicked.classList.add("correct");
+      feedback.textContent="✅ Genau! " + item.why;
+    }else{
+      clicked.classList.add("wrong");
+      feedback.textContent="💡 Noch nicht. " + item.why;
+    }
+    scoreLabel.textContent=`${score} ${score===1?"Punkt":"Punkte"}`;
+    nextQuestionBtn.disabled=false;
+  }
+
+  function nextQuestion(){
+    quizIndex++;
+    if(quizIndex>=quizData.length){
+      finishQuiz();
+    }else{
+      renderQuestion();
+    }
+  }
+
+  function finishQuiz(){
+    quizProgress.style.width="100%";
+    quizCard.hidden=true;
+    resultPanel.hidden=false;
+    const ratio=score/quizData.length;
+    let message;
+    if(ratio>=.9) message=`${score} von ${quizData.length} Punkten – du kennst dich schon richtig gut aus!`;
+    else if(ratio>=.7) message=`${score} von ${quizData.length} Punkten – stark! Mit ein paar Karten wird der Rest schnell sicher.`;
+    else if(ratio>=.5) message=`${score} von ${quizData.length} Punkten – gute Spurensuche. Schau dir zwei Aufklapper noch einmal an und probiere es erneut.`;
+    else message=`${score} von ${quizData.length} Punkten – das war die erste Runde. Nutze die Karteikarten und starte danach noch einmal.`;
+    resultText.textContent=message + " Dein Ergebnis wird nicht gespeichert.";
+  }
+
+  nextQuestionBtn.addEventListener("click",nextQuestion);
+  document.getElementById("restartQuiz").addEventListener("click",startQuiz);
+  document.getElementById("resultRestart").addEventListener("click",startQuiz);
+  startQuiz();
+
+})();
+</script>
+</body>
+</html>
